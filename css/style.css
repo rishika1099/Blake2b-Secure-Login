@@ -82,9 +82,9 @@ a {
 
 nav,
 main {
-    max-width: 72rem;
+    max-width: 110rem;
     margin: 0 auto;
-    padding: 1.25rem;
+    padding: 1.25rem clamp(1.25rem, 4vw, 4rem);
 }
 
 nav {
@@ -139,8 +139,11 @@ p {
     padding: 1.5rem 0 2rem;
 }
 
+.intro p {
+    max-width: none;
+}
+
 .intro h1 {
-    max-width: 24ch;
     color: var(--ink);
     font-size: clamp(1.375rem, 4.2vw, 2.75rem);
     text-shadow: 4px 4px 0 var(--second);
