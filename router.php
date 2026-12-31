@@ -10,7 +10,7 @@ if ($path === '/') {
     return true;
 }
 // Everything else, including database files and .git, stays private.
-if ($path === '/css/style.css') {
+if (in_array($path, ['/css/style.css', '/favicon.svg'], true)) {
     return false;
 }
 http_response_code(404);

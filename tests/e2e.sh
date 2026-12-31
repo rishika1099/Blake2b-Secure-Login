@@ -47,6 +47,7 @@ check "injection cannot read the secure site's users" "denied" "$(inject 'union 
 check "injection cannot read database accounts" "denied" "$(inject 'union select 1, user, 3, password from mysql.user')"
 check "injection cannot read server files" "<td>blocked</td>" "$(inject "union select 1, coalesce(load_file('/etc/passwd'), 'blocked'), 3, 4")"
 check "injection cannot stall the server" "interrupted" "$(inject 'or sleep(20)')"
+check "favicon is served as an SVG image" "200 image/svg+xml" "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$URL/favicon.svg")"
 HOME_PAGE="$(post '')"
 check "home page" "One leaks every password" "$HOME_PAGE"
 check "home page explains SQL injection" "What is SQL injection?" "$HOME_PAGE"

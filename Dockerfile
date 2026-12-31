@@ -12,7 +12,7 @@ COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY --chmod=755 docker/start.sh /usr/local/bin/start-demo
 COPY sql/setup.sql /opt/setup.sql
 COPY *.php /var/www/html/
-COPY LICENSE-Blake2b.txt /var/www/html/
+COPY LICENSE-Blake2b.txt favicon.svg /var/www/html/
 COPY css /var/www/html/css
 
 ENV PORT=10000
