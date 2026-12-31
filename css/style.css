@@ -130,6 +130,18 @@ h2 {
     font-size: 1rem;
 }
 
+h3 {
+    margin: 1.5rem 0 0.75rem;
+    color: var(--third);
+    font: 0.8rem/1.5 var(--pixel);
+}
+
+ol {
+    max-width: 38rem;
+    margin: 0 0 1rem;
+    padding-left: 2rem;
+}
+
 p {
     margin: 0 0 1rem;
     max-width: 38rem;
@@ -299,6 +311,10 @@ pre {
 b {
     color: var(--third);
     font-weight: 400;
+}
+
+s {
+    opacity: 0.65;
 }
 
 mark {

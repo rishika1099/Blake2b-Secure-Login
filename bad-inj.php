@@ -49,9 +49,7 @@ require './header.php';
             </form>
             <div>
                 <h2>The query this ATM will run</h2>
-                <pre>SELECT * FROM `users`
-WHERE username="<mark id="u"></mark>"
-AND password="<mark id="p"></mark>"</pre>
+                <pre>SELECT * FROM `users` WHERE username="<mark id="u"></mark>" AND password="<mark id="p"></mark>"</pre>
                 <p id="hint">Type in the form and watch your text land inside the query.</p>
             </div>
         </div>

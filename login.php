@@ -46,9 +46,7 @@ require './header.php';
             </form>
             <div>
                 <h2 id="heading"><?php echo $failed ? 'The query that ran' : 'The query this ATM will run'; ?></h2>
-                <pre>SELECT * FROM `users`
-WHERE username="<mark id="u"><?php echo htmlspecialchars($username); ?></mark>"
-AND password="<mark id="p"><?php echo $hash ?: 'BLAKE2b hash'; ?></mark>"</pre>
+                <pre>SELECT * FROM `users` WHERE username="<mark id="u"><?php echo htmlspecialchars($username); ?></mark>" AND password="<mark id="p"><?php echo $hash ?: 'BLAKE2b hash'; ?></mark>"</pre>
                 <?php if ($failed) { ?>
                     <p id="hint">It returned 0 users. The database looked for someone whose name is exactly <b><?php echo htmlspecialchars($_POST['username']); ?></b>, and compared hashes instead of passwords.</p>
                 <?php } else { ?>
