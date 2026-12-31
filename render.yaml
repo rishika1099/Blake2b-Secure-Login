@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: blake2b-secure-login
+    runtime: docker
+    plan: free
+    healthCheckPath: /login
