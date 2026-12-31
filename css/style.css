@@ -5,19 +5,19 @@
     --glow: #3df5e6;
     --second: #ff5fae;
     --third: #ffd84d;
-    --bar: "BLAKE RESERVE / ATM 01";
+    --bar: "ATM 02 / AFTER THE FIX";
     --pixel: "Press Start 2P", monospace;
     --screen: VT323, "Courier New", monospace;
 }
 
-/* The vulnerable bank: the same terminal with its alarm lights on. */
+/* The vulnerable ATM: the same terminal with its alarm lights on. */
 .carbon {
     --ground: #1f0a14;
     --panel: #35101d;
     --ink: #ffe6c7;
     --glow: #ffb02e;
     --second: #ff6b5e;
-    --bar: "CARBON COPY BANK / ATM 02";
+    --bar: "ATM 01 / BEFORE THE FIX";
 }
 
 * {
@@ -211,10 +211,9 @@ p {
 }
 
 .pair .rosette {
-    position: absolute;
-    top: -1rem;
-    right: -4rem;
-    width: 14rem;
+    align-self: flex-end;
+    width: 9rem;
+    margin: 0 0 auto;
 }
 
 label {

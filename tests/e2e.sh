@@ -43,5 +43,5 @@ check "injection cannot read the secure site's users" "denied" "$(inject 'union 
 check "injection cannot read database accounts" "denied" "$(inject 'union select 1, user, 3, password from mysql.user')"
 check "injection cannot read server files" "<td>blocked</td>" "$(inject "union select 1, coalesce(load_file('/etc/passwd'), 'blocked'), 3, 4")"
 check "injection cannot stall the server" "interrupted" "$(inject 'or sleep(20)')"
-check "home page" "One bank leaks every password" "$(post '')"
+check "home page" "One leaks every password" "$(post '')"
 exit $FAILED

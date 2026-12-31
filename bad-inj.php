@@ -48,7 +48,7 @@ require './header.php';
                 <button class="button plain" type="button" id="inject">Fill in the injection</button>
             </form>
             <div>
-                <h2>The query this bank will run</h2>
+                <h2>The query this ATM will run</h2>
                 <pre>SELECT * FROM `users`
 WHERE username="<mark id="u"></mark>"
 AND password="<mark id="p"></mark>"</pre>

@@ -1,6 +1,6 @@
 # BLAKE2b Secure Login
 
-Two small login sites, side by side: one that can be broken with SQL injection, and one that resists it and stores only hashed passwords. Built with PHP and MySQL as a group project for Information Security Analysis and Audit (CSE 3501) at VIT Vellore (Vellore Institute of Technology).
+One demo bank with two login pages: a "before" version that can be broken with SQL injection, and an "after" version that resists it and stores only hashed passwords. Built with PHP and MySQL as a group project for Information Security Analysis and Audit (CSE 3501) at VIT Vellore (Vellore Institute of Technology).
 
 **Live demo:** https://blake2b-secure-login.onrender.com (sleeps when idle, so the first visit can be slow)
 

@@ -1,5 +1,5 @@
 <?php
-// Set $title, and optionally $carbon = true for the vulnerable bank's look.
+// Set $title, and optionally $carbon = true for the vulnerable ATM's look.
 $carbon = $carbon ?? false;
 ?>
 <!DOCTYPE html>
@@ -19,10 +19,10 @@ $carbon = $carbon ?? false;
 <body<?php echo $carbon ? ' class="carbon"' : ''; ?>>
     <p class="notice">Class demo, not a real bank. Use a made-up email and password.</p>
     <nav>
-        <a class="brand" href="./"><?php echo $carbon ? 'Carbon Copy Bank' : 'Blake Reserve'; ?></a>
+        <a class="brand" href="./">Blake Reserve</a>
         <span>
-            <a href="login">Secure bank</a>
-            <a href="bad-inj.php">Vulnerable bank</a>
+            <a href="bad-inj.php">ATM 01: before</a>
+            <a href="login">ATM 02: after</a>
         </span>
     </nav>
     <main>

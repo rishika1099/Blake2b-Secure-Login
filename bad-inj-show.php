@@ -25,8 +25,8 @@ $count = count($_SESSION['bad_rows']);
             <div>
                 <h2>The query that ran</h2>
                 <pre><?php echo htmlspecialchars($_SESSION['bad_query']); ?></pre>
-                <p>Now try the same username at the bank that escapes its input.</p>
-                <a class="button" href="login">Try the secure bank</a>
+                <p>Now try the same username at the ATM that escapes its input.</p>
+                <a class="button" href="login">Try the fixed ATM</a>
                 <a class="button plain" href="logout">Log out</a>
             </div>
         </div>
