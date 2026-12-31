@@ -59,7 +59,6 @@ require './header.php';
                     <button class="button">Register</button>
                     <p>Already have an account? <a href="login">Log in</a></p>
                 </form>
-                <?php echo rosette(md5('registration')); ?>
             </div>
         <?php } ?>
 <?php require './footer.php';

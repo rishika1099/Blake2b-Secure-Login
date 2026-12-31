@@ -1,7 +1,6 @@
 <?php
 require './Blake2b.php';
 require './db.php';
-require './rosette.php';
 
 use blake\Blake2b;
 
@@ -42,6 +41,5 @@ require './header.php';
                 <button class="button">Log in</button>
                 <p>Not registered yet? <a href="registration">Open an account</a></p>
             </form>
-            <?php echo rosette(md5('login')); ?>
         </div>
 <?php require './footer.php';

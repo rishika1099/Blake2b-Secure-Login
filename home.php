@@ -1,6 +1,4 @@
 <?php
-require './rosette.php';
-
 $title = 'BLAKE2b Secure Login';
 require './header.php';
 ?>
@@ -16,7 +14,6 @@ require './header.php';
                 <a class="button" href="bad-inj.php">Break in</a>
             </section>
             <section class="note">
-                <?php echo rosette(md5('Blake Reserve')); ?>
                 <h2>After</h2>
                 <p>Treats your input as data, never as a command, and stores only a BLAKE2b fingerprint of each password.</p>
                 <a class="button" href="registration">Open an account</a>
