@@ -1,23 +1,23 @@
 :root {
-    --ground: #d5e3d8;
-    --paper: #f1f7ef;
-    --ink: #0f3d2e;
-    --line: #7fa892;
-    --violet: #6a4c93;
-    --serial: #a8231c;
-    --display: "Bodoni Moda", Didot, serif;
-    --body: Barlow, "Helvetica Neue", sans-serif;
-    --mono: "Courier Prime", Courier, monospace;
+    --ground: #120a2e;
+    --panel: #1c1147;
+    --ink: #dcf6ff;
+    --glow: #3df5e6;
+    --second: #ff5fae;
+    --third: #ffd84d;
+    --bar: "BLAKE RESERVE / ATM 01";
+    --pixel: "Press Start 2P", monospace;
+    --screen: VT323, "Courier New", monospace;
 }
 
-/* The vulnerable bank: typewriter text pressed through blue carbon paper. */
+/* The vulnerable bank: the same terminal with its alarm lights on. */
 .carbon {
-    --ground: #cfd0d6;
-    --paper: #f4f4f2;
-    --ink: #2a3478;
-    --line: #9197bd;
-    --display: var(--mono);
-    --body: var(--mono);
+    --ground: #1f0a14;
+    --panel: #35101d;
+    --ink: #ffe6c7;
+    --glow: #ffb02e;
+    --second: #ff6b5e;
+    --bar: "CARBON COPY BANK / ATM 02";
 }
 
 * {
@@ -25,35 +25,64 @@
 }
 
 body {
+    position: relative;
+    min-height: 100vh;
     margin: 0;
+    overflow-x: hidden;
     background: var(--ground);
     color: var(--ink);
-    font: 1.0625rem/1.5 var(--body);
+    font: 1.5rem/1.3 var(--screen);
+}
+
+/* Neon floor grid running to the horizon. */
+body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 42vh;
+    background:
+        linear-gradient(var(--second) 2px, transparent 2px) 0 0 / 100% 3rem,
+        linear-gradient(90deg, var(--second) 2px, transparent 2px) 50% 0 / 5rem 100%;
+    opacity: 0.45;
+    transform: perspective(18rem) rotateX(60deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(transparent, #000);
+}
+
+/* CRT scanlines. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px);
+    pointer-events: none;
 }
 
 a {
-    color: inherit;
+    color: var(--glow);
     text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-    outline: 3px solid var(--violet);
-    outline-offset: 2px;
+    outline: 3px solid var(--third);
+    outline-offset: 3px;
 }
 
 .notice {
     margin: 0;
     max-width: none;
-    padding: 0.5rem 1rem;
-    background: var(--serial);
-    color: #fff;
+    padding: 0.4rem 1rem;
+    background: var(--third);
+    color: #1a1033;
     text-align: center;
-    font-weight: 600;
 }
 
 nav,
 main {
-    max-width: 68rem;
+    max-width: 72rem;
     margin: 0 auto;
     padding: 1.25rem;
 }
@@ -63,67 +92,85 @@ nav {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 0.5rem 1.5rem;
+    gap: 0.75rem 1.5rem;
 }
 
 nav span {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
 .brand {
-    font: 700 1.375rem var(--display);
+    font: 1rem/1.4 var(--pixel);
     text-decoration: none;
+}
+
+.brand::after {
+    content: "_";
+    animation: blink 1.1s steps(2, jump-none) infinite;
 }
 
 h1,
 h2 {
-    margin: 0 0 1rem;
-    font-family: var(--display);
-    font-weight: 700;
-    line-height: 1.15;
-    text-wrap: balance;
+    margin: 0 0 1.25rem;
+    font-family: var(--pixel);
+    font-weight: 400;
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
 h1 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--glow);
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    text-shadow: 3px 3px 0 rgb(0 0 0 / 0.45);
 }
 
 h2 {
-    font-size: 1.375rem;
+    color: var(--glow);
+    font-size: 1rem;
 }
 
 p {
     margin: 0 0 1rem;
-    max-width: 34rem;
+    max-width: 38rem;
 }
 
 .intro {
-    padding: 2rem 0;
+    padding: 1.5rem 0 2rem;
 }
 
 .intro h1 {
-    max-width: 20ch;
-    font-size: clamp(2.25rem, 6vw, 4rem);
+    max-width: 24ch;
+    color: var(--ink);
+    font-size: clamp(1.375rem, 4.2vw, 2.75rem);
+    text-shadow: 4px 4px 0 var(--second);
 }
 
-/* A banknote: paper, with a printed double rule set in from the edge. */
+/* A retro window: title bar, hard border, hard shadow. */
 .note {
     position: relative;
     overflow: hidden;
-    padding: clamp(1.75rem, 5vw, 3.25rem);
-    background: var(--paper);
+    padding: 4.25rem clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
+    border: 3px solid var(--glow);
+    background: var(--panel);
     color: var(--ink);
-    font-family: var(--body);
-    outline: 4px double var(--line);
-    outline-offset: -14px;
+}
+
+.note::before {
+    content: var(--bar);
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    padding: 0.7rem 1rem;
+    background: var(--glow);
+    color: var(--ground);
+    font: 0.625rem/1.5 var(--pixel);
 }
 
 .pair,
 .split {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     gap: 1.5rem;
 }
 
@@ -142,20 +189,21 @@ p {
     max-width: 24rem;
     margin: auto;
     fill: none;
-    stroke: var(--ink);
-    stroke-width: 0.35;
+    stroke: var(--glow);
+    stroke-width: 0.4;
+    animation: spin 90s linear infinite;
 }
 
 .rosette .ring1 {
-    stroke: var(--violet);
+    stroke: var(--second);
 }
 
 .rosette .ring2 {
-    stroke: var(--serial);
+    stroke: var(--third);
 }
 
 .pair .note {
-    min-height: 24rem;
+    min-height: 26rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -164,78 +212,90 @@ p {
 
 .pair .rosette {
     position: absolute;
-    top: -4.5rem;
-    right: -4.5rem;
-    width: 15rem;
-}
-
-.pair h2 {
-    font-size: 1.75rem;
+    top: -1rem;
+    right: -4rem;
+    width: 14rem;
 }
 
 label {
     display: block;
     margin-bottom: 1rem;
-    font-weight: 600;
+    color: var(--glow);
 }
 
 input {
     display: block;
     width: 100%;
     margin-top: 0.25rem;
-    padding: 0.625rem 0.75rem;
-    border: 1px solid var(--ink);
+    padding: 0.4rem 0.75rem;
+    border: 2px solid var(--glow);
     border-radius: 0;
-    background: #fff;
-    color: #16211c;
-    font: 400 1.0625rem var(--body);
+    background: #0a0520;
+    color: #fff;
+    font: 1.5rem var(--screen);
+}
+
+input::placeholder {
+    color: #a99fd0;
 }
 
 .button {
     display: inline-block;
-    margin: 0.5rem 0.5rem 1rem 0;
-    padding: 0.625rem 1.25rem;
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font: 600 1.0625rem var(--body);
+    margin: 0.5rem 0.75rem 1.25rem 0;
+    padding: 0.9rem 1.1rem;
+    border: 2px solid var(--glow);
+    border-radius: 0;
+    background: var(--glow);
+    box-shadow: 5px 5px 0 var(--second);
+    color: #1a1033;
+    font: 0.75rem/1.4 var(--pixel);
     text-decoration: none;
     cursor: pointer;
 }
 
 .button.plain {
     background: transparent;
-    color: var(--ink);
+    color: var(--glow);
 }
 
 .button:hover {
-    background: var(--violet);
-    border-color: var(--violet);
-    color: #fff;
+    border-color: var(--third);
+    background: var(--third);
+    color: #1a1033;
+}
+
+.button:active {
+    box-shadow: none;
+    transform: translate(5px, 5px);
 }
 
 .error {
-    color: var(--serial);
-    font-weight: 600;
+    color: #ff9c92;
     overflow-wrap: anywhere;
 }
 
+.error::before {
+    content: "! ";
+}
+
 .serial {
-    color: var(--serial);
-    font: 700 1.125rem var(--mono);
+    color: var(--third);
+    font-size: 1.625rem;
     overflow-wrap: anywhere;
 }
 
 pre {
     margin: 0 0 1rem;
-    font: 1rem/1.7 var(--mono);
+    padding: 1rem;
+    background: #12060c;
+    font: 1.5rem/1.4 var(--screen);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 mark {
-    background: #f6d74a;
-    color: #16211c;
+    background: var(--third);
+    color: #1a1033;
 }
 
 table {
@@ -243,10 +303,34 @@ table {
     border-collapse: collapse;
 }
 
+th {
+    color: var(--glow);
+    font-weight: 400;
+}
+
 th,
 td {
-    padding: 0.375rem 0.5rem 0.375rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.25rem 0.5rem 0.25rem 0;
+    border-bottom: 2px dotted var(--second);
     text-align: left;
     overflow-wrap: anywhere;
+}
+
+@keyframes blink {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand::after,
+    .rosette {
+        animation: none;
+    }
 }

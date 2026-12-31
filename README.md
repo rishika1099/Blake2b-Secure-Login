@@ -2,6 +2,8 @@
 
 Two small login sites, side by side: one that can be broken with SQL injection, and one that resists it and stores only hashed passwords. Built with PHP and MySQL as a group project for Information Security Analysis and Audit (CSE 3501) at VIT Vellore (Vellore Institute of Technology).
 
+**Live demo:** https://blake2b-secure-login.onrender.com (sleeps when idle, so the first visit can be slow)
+
 > `bad-inj.php` is vulnerable on purpose. It connects as a database user that can only read a table of made-up users, so an injection there cannot reach anything else.
 
 ![Home page](screenshots/home.jpg)
@@ -27,7 +29,7 @@ SELECT * FROM users WHERE username="a" or 1 -- " AND password="..."
 1. **Escaping** special characters, so input stays data and cannot change the query. This is what stops the injection.
 2. **Hashing** passwords with BLAKE2b before storing them. This does not stop injection. It limits the damage if the database leaks some other way, because the table no longer contains the passwords themselves.
 
-**BLAKE2b** is a fast cryptographic hash function: it turns any input into a fixed-size fingerprint that cannot be run backwards. At login, the submitted password is hashed the same way and the two fingerprints are compared. After you register, the site draws a banknote-style rosette from your fingerprint, so you can see that a different password gives a completely different result.
+**BLAKE2b** is a fast cryptographic hash function: it turns any input into a fixed-size fingerprint that cannot be run backwards. At login, the submitted password is hashed the same way and the two fingerprints are compared. After you register, the site draws a neon rosette from your fingerprint, so you can see that a different password gives a completely different result.
 
 | The injection | What it leaks |
 |---|---|

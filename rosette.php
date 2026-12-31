@@ -1,5 +1,5 @@
 <?php
-// Draws a banknote-style rosette whose shape comes entirely from a hex fingerprint.
+// Draws a neon rosette whose shape comes entirely from a hex fingerprint.
 // Same fingerprint, same rosette. Change one character of a password and it all changes.
 function rosette($fingerprint, $label = '')
 {
