@@ -1,7 +1,7 @@
 <?php
 // DELIBERATELY VULNERABLE, for the SQL injection demo only.
 // It connects as a database user that can read nothing but the made-up users in baddb.
-require './db.php';
+require __DIR__ . '/../includes/db.php';
 
 session_start();
 $error = '';
@@ -34,7 +34,7 @@ if (field('username') !== null && field('password') !== null) {
 
 $title = 'Login Page';
 $carbon = true;
-require './header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
         <div class="note split">
             <form name="login" action="" method="post">
@@ -72,4 +72,4 @@ require './header.php';
             });
             show();
         </script>
-<?php require './footer.php';
+<?php require __DIR__ . '/../includes/footer.php';

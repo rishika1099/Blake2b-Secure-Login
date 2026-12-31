@@ -1,11 +1,11 @@
 <?php
-require './Blake2b.php';
+require __DIR__ . '/../includes/Blake2b.php';
 
 use blake\Blake2b;
 
 $blake2b = new Blake2b();
 $title = 'BLAKE2b Secure Login';
-require './header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
         <header class="intro">
             <h1>Same bank, two ATMs. One leaks every password.</h1>
@@ -72,4 +72,4 @@ require './header.php';
                 <tr><td>Both (ATM 02)</td><td>Blocked</td><td>Only hashes are visible</td></tr>
             </table>
         </section>
-<?php require './footer.php';
+<?php require __DIR__ . '/../includes/footer.php';

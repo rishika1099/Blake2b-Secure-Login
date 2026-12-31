@@ -1,5 +1,5 @@
 <?php
-require './rosette.php';
+require __DIR__ . '/../includes/rosette.php';
 
 session_start();
 if (!isset($_SESSION['username'], $_SESSION['fingerprint'])) {
@@ -8,7 +8,7 @@ if (!isset($_SESSION['username'], $_SESSION['fingerprint'])) {
 }
 
 $title = 'Online Banking';
-require './header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
         <div class="note split">
             <div>
@@ -19,4 +19,4 @@ require './header.php';
             </div>
             <?php echo rosette($_SESSION['fingerprint'], 'Rosette drawn from your password fingerprint'); ?>
         </div>
-<?php require './footer.php';
+<?php require __DIR__ . '/../includes/footer.php';

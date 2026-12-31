@@ -8,7 +8,7 @@ if (!isset($_SESSION['bad_rows'], $_SESSION['bad_query'])) {
 
 $title = 'Online Banking';
 $carbon = true;
-require './header.php';
+require __DIR__ . '/../includes/header.php';
 $count = count($_SESSION['bad_rows']);
 ?>
         <div class="note split">
@@ -30,4 +30,4 @@ $count = count($_SESSION['bad_rows']);
                 <a class="button plain" href="logout">Log out</a>
             </div>
         </div>
-<?php require './footer.php';
+<?php require __DIR__ . '/../includes/footer.php';

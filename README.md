@@ -4,7 +4,7 @@ One demo bank with two login pages: a "before" version that can be broken with S
 
 **Live demo:** https://blake2b-secure-login.onrender.com (sleeps when idle, so the first visit can be slow)
 
-> `bad-inj.php` is vulnerable on purpose. It connects as a database user that can only read a table of made-up users, so an injection there cannot reach anything else.
+> `public/bad-inj.php` is vulnerable on purpose. It connects as a database user that can only read a table of made-up users, so an injection there cannot reach anything else.
 
 ![Home page](screenshots/home.jpg)
 
@@ -47,7 +47,7 @@ With PHP and MariaDB installed (`brew install php mariadb` on macOS):
 
 Then open http://localhost:8000.
 
-**With XAMPP:** copy this folder to `htdocs/blake2b`, import `sql/setup.sql` in phpMyAdmin, then open http://localhost/blake2b/.
+**With XAMPP:** copy this folder to `htdocs/blake2b`, import `sql/setup.sql` in phpMyAdmin, then open http://localhost/blake2b/public/.
 
 **On Render:** `Dockerfile` and `render.yaml` run PHP, Apache and MariaDB in one container on the free plan. Data is wiped on every restart.
 
@@ -55,15 +55,19 @@ Every route resets the `security` and `baddb` databases.
 
 ## Files
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `home.php` | Home page linking both sites |
-| `registration.php`, `login.php`, `index.php`, `logout.php` | Secure site |
-| `bad-inj.php`, `bad-inj-show.php` | Vulnerable site |
-| `Blake2b.php` | BLAKE2b in plain PHP |
-| `rosette.php` | Draws the rosette from a fingerprint |
-| `db.php` | Connects each site as its own database user |
+| `public/` | Everything a browser can open |
+| `public/home.php` | Home page linking both sites |
+| `public/registration.php`, `login.php`, `index.php`, `logout.php` | Secure site |
+| `public/bad-inj.php`, `bad-inj-show.php` | Vulnerable site |
+| `includes/Blake2b.php` | BLAKE2b in plain PHP |
+| `includes/db.php` | Connects each site as its own database user |
+| `includes/rosette.php` | Draws the rosette from a fingerprint |
+| `includes/header.php`, `footer.php`, `router.php` | Shared page layout, and the local server's routing |
 | `sql/setup.sql` | Creates both databases with made-up users |
+| `docker/`, `Dockerfile`, `render.yaml` | Hosting on Render |
+| `tests/` | Hash and end-to-end tests |
 
 ## Tests
 
@@ -88,4 +92,4 @@ This is a course demo, not a template for real password storage:
 
 ## Credits
 
-`Blake2b.php` is based on [deemru/Blake2b](https://github.com/deemru/Blake2b), used under the MIT license ([LICENSE-Blake2b.txt](LICENSE-Blake2b.txt)).
+`includes/Blake2b.php` is based on [deemru/Blake2b](https://github.com/deemru/Blake2b), used under the MIT license ([LICENSE-Blake2b.txt](includes/LICENSE-Blake2b.txt)).

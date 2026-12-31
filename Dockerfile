@@ -11,9 +11,8 @@ COPY docker/php.ini $PHP_INI_DIR/conf.d/demo.ini
 COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY --chmod=755 docker/start.sh /usr/local/bin/start-demo
 COPY sql/setup.sql /opt/setup.sql
-COPY *.php /var/www/html/
-COPY LICENSE-Blake2b.txt favicon.svg /var/www/html/
-COPY css /var/www/html/css
+COPY includes /var/www/includes
+COPY public /var/www/html
 
 ENV PORT=10000
 CMD ["start-demo"]

@@ -32,6 +32,6 @@ done
 mariadb --no-defaults -uroot --socket="$SOCK" < sql/setup.sql
 
 echo "Open http://localhost:$PORT"
-php -S "localhost:$PORT" router.php &
+php -S "localhost:$PORT" -t public includes/router.php &
 PHP_PID=$!
 wait $PHP_PID

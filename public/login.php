@@ -1,6 +1,6 @@
 <?php
-require './Blake2b.php';
-require './db.php';
+require __DIR__ . '/../includes/Blake2b.php';
+require __DIR__ . '/../includes/db.php';
 
 use blake\Blake2b;
 
@@ -30,7 +30,7 @@ if (field('username') !== null && field('password') !== null) {
 }
 
 $title = 'Login Page';
-require './header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
         <div class="note split">
             <form name="login" action="" method="post">
@@ -74,4 +74,4 @@ require './header.php';
                 show();
             });
         </script>
-<?php require './footer.php';
+<?php require __DIR__ . '/../includes/footer.php';

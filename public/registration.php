@@ -1,7 +1,7 @@
 <?php
-require './Blake2b.php';
-require './db.php';
-require './rosette.php';
+require __DIR__ . '/../includes/Blake2b.php';
+require __DIR__ . '/../includes/db.php';
+require __DIR__ . '/../includes/rosette.php';
 
 use blake\Blake2b;
 
@@ -33,7 +33,7 @@ if (!in_array(null, $input, true)) {
 }
 
 $title = 'Registration Page';
-require './header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
         <?php if ($created) { ?>
             <div class="note split">
@@ -62,4 +62,4 @@ require './header.php';
                 </form>
             </div>
         <?php } ?>
-<?php require './footer.php';
+<?php require __DIR__ . '/../includes/footer.php';

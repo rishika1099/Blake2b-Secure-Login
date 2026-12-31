@@ -1,6 +1,6 @@
 <?php
 // Checks Blake2b.php against known answers.
-require __DIR__ . '/../Blake2b.php';
+require __DIR__ . '/../includes/Blake2b.php';
 
 use blake\Blake2b;
 

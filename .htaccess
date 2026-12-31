@@ -3,9 +3,10 @@ Require local
 
 DirectoryIndex home.php
 
-# Serve /login as login.php, and so on.
 RewriteEngine On
-RewriteRule ^(\.|sql/|tests/|docker/) - [F]
+# Only public/ can be opened in a browser.
+RewriteRule ^(?!public(/|$)) - [F]
+# Serve /login as login.php, and so on.
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^(.+)$ $1.php [L]
