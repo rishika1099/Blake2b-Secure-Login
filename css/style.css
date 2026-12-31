@@ -232,6 +232,14 @@ form {
     padding: 3rem 0 2rem;
 }
 
+.summary {
+    padding-bottom: 3rem;
+}
+
+.summary p {
+    max-width: none;
+}
+
 label {
     display: block;
     margin-bottom: 1rem;
@@ -337,6 +345,7 @@ td {
     padding: 0.25rem 0.5rem 0.25rem 0;
     border-bottom: 2px dotted var(--second);
     text-align: left;
+    vertical-align: top;
     overflow-wrap: anywhere;
 }
 

@@ -60,4 +60,16 @@ require './header.php';
                 <p><b>What it protects:</b> it does not stop SQL injection. It means that if the database ever leaks, the passwords are not sitting there to read.</p>
             </section>
         </div>
+
+        <section class="summary">
+            <h2>Why ATM 02 needs both</h2>
+            <p>Escaping keeps attackers out. Hashing limits the damage if they get in anyway.</p>
+            <table>
+                <tr><th>If a bank uses</th><th>Attack</th><th>If the database leaks</th></tr>
+                <tr><td>Neither (ATM 01)</td><td>Works</td><td>Passwords are readable</td></tr>
+                <tr><td>Only hashing</td><td>Still works</td><td>Only hashes are visible</td></tr>
+                <tr><td>Only escaping</td><td>Blocked</td><td>Passwords are readable</td></tr>
+                <tr><td>Both (ATM 02)</td><td>Blocked</td><td>Only hashes are visible</td></tr>
+            </table>
+        </section>
 <?php require './footer.php';

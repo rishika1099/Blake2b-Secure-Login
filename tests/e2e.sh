@@ -52,5 +52,6 @@ HOME_PAGE="$(post '')"
 check "home page" "One leaks every password" "$HOME_PAGE"
 check "home page explains SQL injection" "What is SQL injection?" "$HOME_PAGE"
 check "home page shows the real hash of happy" "6acf06ced65f58f4d386cb2680a173f6b93e6fb7e3ce06c30e90873a91a1b681" "$HOME_PAGE"
+check "home page compares both protections" "Escaping keeps attackers out" "$HOME_PAGE"
 check "home page explains BLAKE2b" "What is BLAKE2b?" "$HOME_PAGE"
 exit $FAILED
