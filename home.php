@@ -19,4 +19,19 @@ require './header.php';
                 <a class="button" href="login">Try to break in</a>
             </section>
         </div>
+
+        <div class="split explain">
+            <section>
+                <h2>What is SQL injection?</h2>
+                <p>Websites use a language called SQL to ask their database questions, such as "is there a user with this name and password?"</p>
+                <p>If a site pastes what you type straight into that question, you can type SQL instead of a name and change what it asks. ATM 01 can be tricked into asking for every user at once.</p>
+                <p><b>What stops it:</b> ATM 02 escapes your input, so the database reads it as plain text and never as a command.</p>
+            </section>
+            <section>
+                <h2>What is BLAKE2b?</h2>
+                <p>A hash function. It turns any text into a fixed-length code, like a fingerprint. The same password always gives the same code, but there is no way to run it backwards.</p>
+                <p>ATM 02 stores a code made with BLAKE2b instead of your password. When you log in, it hashes what you typed and compares the two codes.</p>
+                <p><b>What it protects:</b> it does not stop SQL injection. It means that if the database ever leaks, the passwords are not sitting there to read.</p>
+            </section>
+        </div>
 <?php require './footer.php';

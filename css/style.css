@@ -213,6 +213,10 @@ form {
     max-width: 34rem;
 }
 
+.explain {
+    padding: 3rem 0 2rem;
+}
+
 label {
     display: block;
     margin-bottom: 1rem;

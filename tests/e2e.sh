@@ -47,5 +47,8 @@ check "injection cannot read the secure site's users" "denied" "$(inject 'union 
 check "injection cannot read database accounts" "denied" "$(inject 'union select 1, user, 3, password from mysql.user')"
 check "injection cannot read server files" "<td>blocked</td>" "$(inject "union select 1, coalesce(load_file('/etc/passwd'), 'blocked'), 3, 4")"
 check "injection cannot stall the server" "interrupted" "$(inject 'or sleep(20)')"
-check "home page" "One leaks every password" "$(post '')"
+HOME_PAGE="$(post '')"
+check "home page" "One leaks every password" "$HOME_PAGE"
+check "home page explains SQL injection" "What is SQL injection?" "$HOME_PAGE"
+check "home page explains BLAKE2b" "What is BLAKE2b?" "$HOME_PAGE"
 exit $FAILED
