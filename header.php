@@ -18,7 +18,6 @@ $carbon = $carbon ?? false;
 </head>
 
 <body<?php echo $carbon ? ' class="carbon"' : ''; ?>>
-    <p class="notice">Class demo, not a real bank. Use a made-up email and password.</p>
     <nav>
         <a class="brand" href="./">Blake Reserve</a>
         <span>

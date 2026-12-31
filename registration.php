@@ -53,6 +53,7 @@ require './header.php';
                     <?php if ($problem) { ?>
                         <p class="error" role="alert"><?php echo $problem; ?></p>
                     <?php } ?>
+                    <p>Please don't use your real email or password.</p>
                     <label>Username <input type="text" name="username" maxlength="50" autocomplete="off" required></label>
                     <label>Email <input type="email" name="email" maxlength="100" autocomplete="off" placeholder="made-up@example.com" required></label>
                     <label>Password <input type="password" name="password" autocomplete="new-password" required></label>
