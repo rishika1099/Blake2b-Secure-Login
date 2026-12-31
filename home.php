@@ -16,7 +16,7 @@ require './header.php';
             <section class="note">
                 <h2>After</h2>
                 <p>Treats your input as data, never as a command, and stores only a BLAKE2b fingerprint of each password.</p>
-                <a class="button" href="registration">Open an account</a>
+                <a class="button" href="login">Try to break in</a>
             </section>
         </div>
 <?php require './footer.php';

@@ -26,14 +26,16 @@ SELECT * FROM users WHERE username="a" or 1 -- " AND password="..."
 
 **The secure site uses two separate defences:**
 
-1. **Escaping** special characters, so input stays data and cannot change the query. This is what stops the injection.
+1. **Escaping** special characters, so input stays data and cannot change the query. This is what stops the injection: the same input becomes `username="a\" or 1 -- "`, and the database just looks for a user with that odd name.
 2. **Hashing** passwords with BLAKE2b before storing them. This does not stop injection. It limits the damage if the database leaks some other way, because the table no longer contains the passwords themselves.
 
 **BLAKE2b** is a fast cryptographic hash function: it turns any input into a fixed-size fingerprint that cannot be run backwards. At login, the submitted password is hashed the same way and the two fingerprints are compared. After you register, the site draws a neon rosette from your fingerprint, so you can see that a different password gives a completely different result.
 
-| The injection | What it leaks |
-|---|---|
-| ![Injection filled in](screenshots/injection.jpg) | ![Leaked users](screenshots/leak.jpg) |
+| Before: the injection | Before: what it leaks | After: the same attack fails |
+|---|---|---|
+| ![Injection filled in](screenshots/injection.jpg) | ![Leaked users](screenshots/leak.jpg) | ![Attack blocked](screenshots/blocked.jpg) |
+
+Both login pages show the query as you type, so you can run the same attack on each and see why only one fails.
 
 ## Run it
 

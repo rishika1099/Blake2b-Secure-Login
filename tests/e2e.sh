@@ -28,6 +28,10 @@ for payload in "$INJECTION" "a' or 1 -- " "$USER' -- "; do
     check "secure login refuses: $payload" "incorrect" \
         "$(post login --data-urlencode "username=$payload" --data-urlencode "password=x")"
 done
+ATTEMPT="$(post login --data-urlencode "username=$INJECTION" --data-urlencode "password=123456")"
+check "secure login shows the escaped query" 'a\&quot; or 1 -- </mark>' "$ATTEMPT"
+check "secure login shows the hash, not the password" '65045b6bec753823053e8e754ce317d0</mark>' "$ATTEMPT"
+check "secure login reports no users" "It returned 0 users" "$ATTEMPT"
 check "correct password logs in" "You have logged in successfully" \
     "$(post login --data-urlencode "username=$USER" --data-urlencode "password=123456")"
 check "logout ends the session" "Registration</h1>" "$(post logout >/dev/null; post index)"
